@@ -2,7 +2,6 @@
 
 ## Enhancing Security and Availability in CometBFT Environments with Multi-Party Computation
 
-
 Horcrux is a multi-party-computation (MPC) signing service for CometBFT nodes. It enhances security and availability by distributing private keys among multiple nodes, thereby preventing double signing and improving performance. The project also introduces Raft for leader election and consensus. In summary, Horcrux is a tool that elevates the security and availability of validation infrastructure in CometBFT environments.
 
 +info [https://github.com/strangelove-ventures/horcrux](https://github.com/strangelove-ventures/horcrux)
@@ -74,5 +73,36 @@ _cosmoshub-4_shard.json  ecies_keys.json_
 _./cosigner_3:_  
 _cosmoshub-4_shard.json  ecies_keys.json_  
 
+Now move your priv_validator_key.json to a safe location as we no longer need it.
 
+## PREPARATION OF THE SIGNERS  
+Each Signer must have the horcrux.service installed.  
+
+### SystemD
+
+Create the horcrux.service:
+`sudo tee /etc/systemd/system/horcrux.service > /dev/null << EOF`  
+`[Unit]`  
+`Description=MPC Signer node`  
+`After=network-online.target`  
+`[Service]`  
+`User=$USER`  
+`WorkingDirectory=/home/$USER`  
+`ExecStart=$(which horcrux) start`  
+`Restart=on-failure`  
+`RestartSec=3`  
+`LimitNOFILE=4096`  
+`[Install]`  
+`WantedBy=multi-user.target`  
+`EOF`  
+
+`sudo systemctl daemon-reload`  
+`sudo systemctl enable horcrux.service`  
+`sudo systemctl status horcrux.service`  
+
+### Config files  
+The files must be moved to their corresponding signatory nodes in the ~/.horcrux/ directory. 
+
+Each of the signatory nodes will have to have the following configuration files:
+~/.horcrux/
 
