@@ -38,9 +38,12 @@ Install the las release:
 `sudo cp horcrux /usr/bin/`  
 `sudo cp horcrux /usr/local/sbin/horcrux`  
 
+Fix permissions error:  
+`sudo chmod +x /usr/bin/horcrux`  
+`sudo chmod +x /usr/local/sbin/horcrux`  
 
-
-
+Initialise the shared configuration for the co-signers on your local machine:  
+`horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms`
 
 
 
