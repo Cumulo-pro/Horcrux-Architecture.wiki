@@ -45,8 +45,8 @@ Fix permissions error:
 Initialise the shared configuration for the co-signers on your local machine:  
 `horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms`
 
-
-
+Generate communication encryption keys:   
+`horcrux create-ecies-shards --shards 2`  
 
 
 
