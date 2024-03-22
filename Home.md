@@ -46,7 +46,12 @@ Initialise the shared configuration for the co-signers on your local machine:
 `horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms`
 
 Generate communication encryption keys:   
-`horcrux create-ecies-shards --shards 2`  
+`horcrux create-ecies-shards --shards 3`  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e69f6aed-f2df-403e-8564-7bc9c73746f8)
 
+Fragments the priv_validator_key.json:
+Copy the **priv_validator_key.json** file from the validator node into your horcruxChain working directory. 
+CAUTION: this is a delicate operation and must be done safely.
 
-
+`horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3 `  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a93f55cc-1f6f-4528-9acd-d5d51d8ea40d)
