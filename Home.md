@@ -34,7 +34,7 @@ This guide is intended for Validator operators and outlines the usage of Horcrux
 
 Run the following on your local machine. If you are using the binary on the co-signers instead of the container image, run it on each virtual machine on the co-signer node as well.
 
-Create a working directory:  
+✔️ Create a working directory:  
 `mkdir horcruxChain`  
 `cd horcruxChain`
 
