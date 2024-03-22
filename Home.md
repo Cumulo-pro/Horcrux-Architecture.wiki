@@ -6,3 +6,24 @@
 Horcrux is a multi-party-computation (MPC) signing service for CometBFT nodes. It enhances security and availability by distributing private keys among multiple nodes, thereby preventing double signing and improving performance. The project also introduces Raft for leader election and consensus. In summary, Horcrux is a tool that elevates the security and availability of validation infrastructure in CometBFT environments.
 
 +info [https://github.com/strangelove-ventures/horcrux](https://github.com/strangelove-ventures/horcrux)
+
+***
+
+### INITIAL MODEL 
+3 Sentry Nodes & 3 Signer Nodes
+
+* Sentry Nodes: Baremetal with the chain's requirements
+* Signer Nodes: VPS 4 vCore/ 4 GB/ 80 GB SSD NVMe/ 1 Gb/s
+
+| Type   | Server      | IP              | Open Port |
+|--------|-------------|-----------------|-----------|
+| Sentry 1| Baremetal   | 192.168.1.100   | 1234      |
+| Sentry 2| Baremetal   | 192.168.1.101   | 1234      |
+| Sentry 3| Baremetal   | 192.168.1.102   | 1234      |
+| Signer 1| VPS         | 192.168.1.103   | 2222      |
+| Signer 2| VPS         | 192.168.1.104   | 2222      |
+| Signer 3| VPS         | 192.168.1.105   | 2222      |
+
+
+
+
