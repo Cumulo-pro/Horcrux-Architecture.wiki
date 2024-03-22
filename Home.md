@@ -55,7 +55,7 @@ Generate communication encryption keys:
 `horcrux create-ecies-shards --shards 3`  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e69f6aed-f2df-403e-8564-7bc9c73746f8)
 
-files generated
+files generated  
 `ls -R`  
 _./cosigner_1:_  
    _ecies_keys.json_  
@@ -71,7 +71,7 @@ CAUTION: this is a delicate operation and must be done safely.
 `horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3 `  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a93f55cc-1f6f-4528-9acd-d5d51d8ea40d)
 
-files generated
+files generated  
 `ls –R`  
 _./cosigner_1:_  
 _cosmoshub-4_shard.json  ecies_keys.json_  
