@@ -24,6 +24,26 @@ Horcrux is a multi-party-computation (MPC) signing service for CometBFT nodes. I
 | Signer 2| VPS         | 192.168.1.104   | 2222      |
 | Signer 3| VPS         | 192.168.1.105   | 2222      |
 
+## INSTALLING horcrux
+
+Run the following on your local machine. If you are using the binary on the co-signers instead of the container image, run it on each virtual machine on the co-signer node as well.
+
+Create a working directory:  
+`mkdir horcruxChain`  
+`cd horcruxChain`
+
+Install the las release:  
+`wget https://github.com/strangelove-ventures/horcrux/releases/download/v3.2.3/horcrux_linux-amd64`  
+`mv horcrux_linux-amd64 horcrux`  
+`sudo cp horcrux /usr/bin/`  
+`sudo cp horcrux /usr/local/sbin/horcrux`  
+
+
+
+
+
+
+
 
 
 
