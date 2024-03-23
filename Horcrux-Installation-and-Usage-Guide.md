@@ -172,3 +172,10 @@ _priv_validator_laddr = "tcp://0.0.0.0:1234"_
 ✔️start Sentinel nodes 
 `sudo systemctl restart {node_service} && journalctl -u {node_service} -f`  
 
+✔️check Horcrux logs:
+`sudo journalctl -u horcrux -f`  
+
+If all goes well, you will see something like this:  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/1d0cca8e-7d8a-4613-b861-40e5d2010408)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/f3219194-c104-4dfb-8c19-cdb457ead2a4)
+
