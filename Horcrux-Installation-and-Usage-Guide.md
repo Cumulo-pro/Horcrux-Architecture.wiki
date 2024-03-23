@@ -154,14 +154,14 @@ _}_
 }  
 
 ## 5️⃣ Start the co-signatory group.
-✔️Once you have all the co-signatory nodes fully configured, it is time to start them. Start them all at approximately the same time:
+✔️Once you have all the co-signatory nodes fully configured, it is time to start them. Start them all at approximately the same time:  
 `sudo systemctl start horcrux `  
 `sudo journalctl -u horcrux -f`  
 
 The signer will continue to try to communicate with the sentinels until we activate the listener of the sentinel's priv_validator in the next step. 
 
 ## 6️⃣ Configure and start Sentinel nodes 
-✔️On each node, enable the private validator detector and verify the configuration changes with the following commands:
+✔️On each node, enable the private validator detector and verify the configuration changes with the following commands:  
 
 `sed -i 's#priv_validator_laddr = ""#priv_validator_laddr = "tcp://0.0.0.0:1234"#g' .<NODE_HOME>/config/config.toml`  
 `cat .<NODE_HOME>/config/config.toml | grep priv_validator_laddr`  
