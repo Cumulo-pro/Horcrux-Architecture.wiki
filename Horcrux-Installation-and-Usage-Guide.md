@@ -115,11 +115,15 @@ The files must be moved to their corresponding signatory nodes in the ~/.horcrux
 ❗️It is important that each cosigner's files are placed correctly on the corresponding cosigner's node in the initial init order (see node/ips distribution table).
 
 Each of the signatory nodes will have to have the following configuration files:
-~/.horcrux/
-config.yaml
-ecies_keys.json
-ojo-devnet_shard.json
-/state
+~/.horcrux/  
+   &nbsp;&nbsp;&nbsp;&nbsp;config.yaml  
+   &nbsp;&nbsp;&nbsp;&nbsp;ecies_keys.json  
+   &nbsp;&nbsp;&nbsp;&nbsp;ojo-devnet_shard.json  
+   &nbsp;&nbsp;&nbsp;&nbsp;/state  
+     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<CHAIN_ID>priv_validator_state.json  
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/46f7dccd-9bf0-439e-a79e-8f71d8a332d4)
+
 
 ## 4️⃣  Share the state of consensus among the signatories
 
