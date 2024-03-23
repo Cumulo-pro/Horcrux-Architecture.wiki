@@ -64,7 +64,8 @@ files generated
   &nbsp;&nbsp;&nbsp;&nbsp; _ecies_keys.json_  
 
 ✔️Fragments the priv_validator_key.json:
-Copy the **priv_validator_key.json** file from the validator node into your horcruxChain working directory.  
+Copy the **priv_validator_key.json** file from the validator node into your horcruxChain working directory. 
+ 
 ❗️CAUTION: this is a delicate operation and must be done safely.
 
 `horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3 `  
@@ -121,7 +122,7 @@ Each of the signatory nodes will have to have the following configuration files:
    &nbsp;&nbsp;&nbsp;&nbsp;/state  
      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<CHAIN_ID>_priv_validator_state.json  
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/46f7dccd-9bf0-439e-a79e-8f71d8a332d4)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/59d4fde7-9aeb-4566-bf97-8c159be1cff3)
 
 
 ## 4️⃣  Share the state of consensus among the signatories
