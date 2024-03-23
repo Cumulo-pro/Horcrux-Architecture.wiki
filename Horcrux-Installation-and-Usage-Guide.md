@@ -138,11 +138,11 @@ At the validator node:
 
 Example:  
 _{_  
- &nbsp;&nbsp; _"height": "**361402**",_  
- &nbsp;&nbsp; _"round": 0,_  
+  &nbsp;&nbsp; _"height": "**361402**",_  
+  &nbsp;&nbsp; _"round": 0,_  
   &nbsp;&nbsp;_"step": 3,_  
-  &nbsp;&nbsp;_"signature": "IEOS7EJ8C6ZZxwwXiGeMhoO8mwtgTiq6VPR/F1cpLZuz0ZvUZdsgQjTt0GniAIgosfEjC5izKw4Nvvs3ZIceAw==",_ 
- &nbsp;&nbsp; _"signbytes": "6B080211BA8305000000000022480A205D4E1F722F53A3FD9E0D28639D7CE7B588338570EBA5C340687C30609C47BCA41224080112208283B6E16BEA46797F8AD4EE0ACE424AC7A4827202446B2D56E7F4438541B7BD2A0C08E4ACE28B0610CCD0AC830232066A756E6F2D31"_  
+  &nbsp;&nbsp;_"signature": "IEOS7EJ8C6ZZxwwXiGeMhoO8mwtgTiq6VPR/F1cpLZuz0ZvUZdsgQjTt0GniAIgosfEjC5izKw4Nvvs3ZIceAw==",_   
+  &nbsp;&nbsp; _"signbytes": "6B080211BA8305000000000022480A205D4E1F722F53A3FD9E0D28639D7CE7B588338570EBA5C340687C30609C47BCA41224080112208283B6E16BEA46797F8AD4EE0ACE424AC7A4827202446B2D56E7F4438541B7BD2A0C08E4ACE28B0610CCD0AC830232066A756E6F2D31"_  
 _}_  
 
 ✔️You will need to replace the contents of _~/.horcrux/state/<CHAIN_ID>_priv_validator_state.json_ each signing node with a truncated and slightly modified version of the file. Note especially the "**round**" value:
@@ -150,7 +150,7 @@ _}_
 {  
  &nbsp;&nbsp; "height": "**361402**",  
  &nbsp;&nbsp; "round": "0",  
-  &nbsp;&nbsp;"step": 3  
+ &nbsp;&nbsp;"step": 3  
 }  
 
 ## 5️⃣ Start the co-signatory group.
