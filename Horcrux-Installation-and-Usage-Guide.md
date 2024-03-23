@@ -140,11 +140,11 @@ _}_
 
 ✔️You will need to replace the contents of _~/.horcrux/state/<CHAIN_ID>_priv_validator_state.json_ each signing node with a truncated and slightly modified version of the file. Note especially the "**round**" value:
 
-{
-  "height": "**361402**",
-  "round": "0",
-  "step": 3
-}
+{  
+  "height": "**361402**",  
+  "round": "0",  
+  "step": 3  
+}  
 
 ## 5️⃣ Start the co-signatory group.
 ✔️Once you have all the co-signatory nodes fully configured, it is time to start them. Start them all at approximately the same time:
