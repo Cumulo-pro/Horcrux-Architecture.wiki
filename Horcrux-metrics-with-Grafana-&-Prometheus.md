@@ -7,7 +7,7 @@ Modify the configuration file:
 changes the parameter for accessing the Prometheus port  
 _**debugAddr: "0.0.0.0:6001"**_
 
-## 2️⃣ Open the Firewall port:  
+## 2️⃣ Open the Firewall port  
 `sudo ufw allow 6001`  
 
 ## 3️⃣ Access to the server hosting Prometheus  
