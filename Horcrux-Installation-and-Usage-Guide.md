@@ -122,7 +122,7 @@ Each of the signatory nodes will have to have the following configuration files:
    &nbsp;&nbsp;&nbsp;&nbsp;/state  
      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<CHAIN_ID>_priv_validator_state.json  
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/59d4fde7-9aeb-4566-bf97-8c159be1cff3)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/269ad7a7-7352-495a-878a-9890523aa45f)
 
 
 ## 4️⃣  Share the state of consensus among the signatories
