@@ -79,10 +79,13 @@ _cosmoshub-4_shard.json  ecies_keys.json_
 _./cosigner_3:_  
 _cosmoshub-4_shard.json  ecies_keys.json_  
 
+The contents of the configuration files up to this step are:  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ebb835b7-49b0-4fad-b738-e9aeb8d38137)
+
 ✔️Now move your priv_validator_key.json to a safe location as we no longer need it.
 
 ## 3️⃣ PREPARATION OF THE SIGNERS  
-Each Signer must have the horcrux.service installed.  
+Each Signer must have the **horcrux.service** installed.  
 
 ### SystemD
 
