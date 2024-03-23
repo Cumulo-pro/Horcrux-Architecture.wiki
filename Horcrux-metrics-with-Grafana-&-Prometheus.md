@@ -1,0 +1,30 @@
+We can monitor the signing process of the signing nodes, for this we need to have the Prometheus server and Grafana installed in one of our servers.  
+
+## 1️⃣ Access the signer node to be monitored  
+Modify the configuration file:    
+`sudo vi .horcrux/config.yaml`  
+
+changes the parameter for accessing the Prometheus port  
+_**debugAddr: "0.0.0.0:6001"**_
+
+## 2️⃣ Open the Firewall port:  
+`sudo ufw allow 6001`  
+
+## 3️⃣ Access to the server hosting Prometheus  
+Set the scrape_interval between 1 and 3 seconds in prometheus.yml if you want to log/monitor these metrics. Note that this will take up more disk space.  
+Modify the prometheus configuration file:  
+`sudo vi /etc/prometheus/prometheus.yml`  
+_**global:**_  
+  _**scrape_interval: 3s**_  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/1d1e46ae-fafc-4263-884d-002b4b7c5bc4)
+
+Restart the prometheus service:
+`sudo systemctl restart prometheus`  
+`sudo journalctl -u prometheus -f --no-hostname -o cat`  
+
+## 4️⃣ Restart the node signer
+`sudo systemctl restart horcrux `  
+`sudo journalctl -u horcrux -f`  
+
+## 5️⃣ Check the metrics directly in Prometheus of the node
+Open a browser and type the ip of your signatory node with the Prometheus port:
