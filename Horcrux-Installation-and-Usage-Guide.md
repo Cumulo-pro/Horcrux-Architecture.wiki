@@ -1,4 +1,3 @@
-# Horcrux Installation and Usage Guide
 
 This guide is intended for Validator operators and outlines the usage of Horcrux as a remote signing cluster with three nodes to enhance both high availability and security. This approach eliminates single points of failure and strengthens the security of the validator's signing keys.
 
