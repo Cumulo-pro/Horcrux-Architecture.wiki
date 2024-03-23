@@ -50,7 +50,7 @@ Run the following on your local machine. If you are using the binary on the co-s
 ✔️Initialise the shared configuration for the co-signers on your local machine:  
 `horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms`
 
-✔️Generate communication encryption keys:   
+✔️Generate encryption keys for p2p co-signer-to-signer communications:   
 `horcrux create-ecies-shards --shards 3`  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e69f6aed-f2df-403e-8564-7bc9c73746f8)
 
