@@ -23,8 +23,8 @@ This guide is intended for Validator operators and outlines the usage of Horcrux
 | Signer 3| VPS         | 192.168.1.105   | 2222      |
 
 #### Port configuration
-- SIGNERS open port 2222, close all ports except SSH and prometheus.  
-- SENTRYS should expose :1234 (private validation port) to SIGNERS, but not to the open Internet.
+&nbsp;&nbsp;- SIGNERS open port 2222, close all ports except SSH and prometheus.  
+&nbsp;&nbsp;- SENTRYS should expose :1234 (private validation port) to SIGNERS, but not to the open Internet.
   26656 port (p2p) to the open Internet
 
 ## 1️⃣INSTALLING horcrux
@@ -56,12 +56,12 @@ Run the following on your local machine. If you are using the binary on the co-s
 
 files generated  
 `ls -R`  
-_./cosigner_1:_  
-   _ecies_keys.json_  
-_./cosigner_2:_  
-   _ecies_keys.json_  
-_./cosigner_3:_  
-   _ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_1:_  
+  &nbsp;&nbsp;&nbsp;&nbsp; _ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_2:_  
+   &nbsp;&nbsp;&nbsp;&nbsp;_ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_3:_  
+  &nbsp;&nbsp;&nbsp;&nbsp; _ecies_keys.json_  
 
 ✔️Fragments the priv_validator_key.json:
 Copy the **priv_validator_key.json** file from the validator node into your horcruxChain working directory.  
@@ -72,12 +72,12 @@ Copy the **priv_validator_key.json** file from the validator node into your horc
 
 files generated  
 `ls –R`  
-_./cosigner_1:_  
-_cosmoshub-4_shard.json  ecies_keys.json_  
-_./cosigner_2:_  
-_cosmoshub-4_shard.json  ecies_keys.json_  
-_./cosigner_3:_  
-_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_1:_  
+&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_2:_  
+&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;_./cosigner_3:_  
+&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
 
 The contents of the configuration files up to this step are:  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ebb835b7-49b0-4fad-b738-e9aeb8d38137)
@@ -138,19 +138,19 @@ At the validator node:
 
 Example:  
 _{_  
-  _"height": "**361402**",_  
-  _"round": 0,_  
-  _"step": 3,_  
-  _"signature": "IEOS7EJ8C6ZZxwwXiGeMhoO8mwtgTiq6VPR/F1cpLZuz0ZvUZdsgQjTt0GniAIgosfEjC5izKw4Nvvs3ZIceAw==",_ 
-  _"signbytes": "6B080211BA8305000000000022480A205D4E1F722F53A3FD9E0D28639D7CE7B588338570EBA5C340687C30609C47BCA41224080112208283B6E16BEA46797F8AD4EE0ACE424AC7A4827202446B2D56E7F4438541B7BD2A0C08E4ACE28B0610CCD0AC830232066A756E6F2D31"_  
+ &nbsp;&nbsp; _"height": "**361402**",_  
+ &nbsp;&nbsp; _"round": 0,_  
+  &nbsp;&nbsp;_"step": 3,_  
+  &nbsp;&nbsp;_"signature": "IEOS7EJ8C6ZZxwwXiGeMhoO8mwtgTiq6VPR/F1cpLZuz0ZvUZdsgQjTt0GniAIgosfEjC5izKw4Nvvs3ZIceAw==",_ 
+ &nbsp;&nbsp; _"signbytes": "6B080211BA8305000000000022480A205D4E1F722F53A3FD9E0D28639D7CE7B588338570EBA5C340687C30609C47BCA41224080112208283B6E16BEA46797F8AD4EE0ACE424AC7A4827202446B2D56E7F4438541B7BD2A0C08E4ACE28B0610CCD0AC830232066A756E6F2D31"_  
 _}_  
 
 ✔️You will need to replace the contents of _~/.horcrux/state/<CHAIN_ID>_priv_validator_state.json_ each signing node with a truncated and slightly modified version of the file. Note especially the "**round**" value:
 
 {  
-  "height": "**361402**",  
-  "round": "0",  
-  "step": 3  
+ &nbsp;&nbsp; "height": "**361402**",  
+ &nbsp;&nbsp; "round": "0",  
+  &nbsp;&nbsp;"step": 3  
 }  
 
 ## 5️⃣ Start the co-signatory group.
