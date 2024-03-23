@@ -132,7 +132,7 @@ This file represents the last time your validator key was used to sign by consen
 
 ✔️ Stop the validator node and ❗️ONLY after it stops open the priv_validator_state.json file and check the "height" number.
 
-At the validator node:
+At the validator node:  
 `sudo systemctl stop <noded>`  
 `cat .<NODE_HOME>/data/priv_validator_state.json `  
 
