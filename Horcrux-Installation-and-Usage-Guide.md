@@ -68,16 +68,15 @@ Copy the **priv_validator_key.json** file from the validator node into your horc
 ❗️CAUTION: this is a delicate operation and must be done safely.
 
 `horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3 `  
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a93f55cc-1f6f-4528-9acd-d5d51d8ea40d)
 
 files generated  
 `ls –R`  
 &nbsp;&nbsp;_./cosigner_1:_  
-&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;&nbsp;&nbsp;_<CHAIN_ID>_shard.json  ecies_keys.json_  
 &nbsp;&nbsp;_./cosigner_2:_  
-&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;&nbsp;&nbsp;_<CHAIN_ID>_shard.json  ecies_keys.json_  
 &nbsp;&nbsp;_./cosigner_3:_  
-&nbsp;&nbsp;&nbsp;&nbsp;_cosmoshub-4_shard.json  ecies_keys.json_  
+&nbsp;&nbsp;&nbsp;&nbsp;_<CHAIN_ID>_shard.json  ecies_keys.json_  
 
 The contents of the configuration files up to this step are:  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ebb835b7-49b0-4fad-b738-e9aeb8d38137)
