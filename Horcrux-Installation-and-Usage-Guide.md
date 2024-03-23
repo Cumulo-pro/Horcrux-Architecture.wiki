@@ -8,6 +8,8 @@ This guide is intended for Validator operators and outlines the usage of Horcrux
 ### INITIAL MODEL 
 3 Sentry Nodes & 3 Signer Nodes
 
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/941e45ed-25ca-44f2-a6b9-18535db088f0)
+
 * Sentry Nodes: Baremetal with the chain's requirements
 * Signer Nodes: VPS 4 vCore/ 4 GB/ 80 GB SSD NVMe/ 1 Gb/s
 
