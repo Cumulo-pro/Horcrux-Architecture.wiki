@@ -48,10 +48,19 @@ On the Prometheus server, modify the configuration file:
       - targets: ["192.168.1.105:6001" ]
         labels: { "chain":"<CHAIN-ID>", "share":"3" }
 
-Restart prometheus service:
+Restart prometheus service:  
 `sudo systemctl restart prometheus`  
 `sudo journalctl -u prometheus -f --no-hostname -o cat`  
 
+## 7️⃣ Import the dashboard in Grafana
+Dashboards > import  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ce46774a-5e8c-43b4-ab1c-7c94714ba930)
+
+We choose the Dashboard name and Prometheus as the data source:  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/f4c43991-cb89-4e4d-9a08-f9d063123c44)
+
+Process completed, you can now customise your dashboard, [+ info](https://github.com/strangelove-ventures/horcrux/blob/main/docs/metrics.md):
 
 
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ba6d6512-f2c1-45ab-a9e2-ac1ef417759c)
 
