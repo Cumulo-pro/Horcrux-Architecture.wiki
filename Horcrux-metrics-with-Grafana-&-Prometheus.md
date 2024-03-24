@@ -27,4 +27,11 @@ Restart the prometheus service:
 `sudo journalctl -u horcrux -f`  
 
 ## 5️⃣ Check the metrics directly in Prometheus of the node
-Open a browser and type the ip of your signatory node with the Prometheus port:
+Open a browser and type the ip of your signatory node with the Prometheus port:  
+http://(IP):6001/  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/fcabb005-b69c-4b99-9a63-a82fcb1c409a)
+
+## 6️⃣ Configure Grafana  
+
+
+
