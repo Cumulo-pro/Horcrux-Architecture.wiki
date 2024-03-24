@@ -36,3 +36,22 @@ http://(IP):6001/
 We have a Grafana configuration example available. Download the json file:
 [metric_horcrux.json](https://raw.githubusercontent.com/Cumulo-pro/Horcrux-Architecture/main/grafana/metric_horcrux.json)
 
+On the Prometheus server, modify the configuration file:  
+`sudo vi /etc/prometheus/prometheus.yml`  
+
+- job_name: horcrux
+    static_configs:
+      - targets: ["192.168.1.103:6001" ]
+        labels: { "chain":"<CHAIN-ID>", "share":"1" }
+      - targets: ["192.168.1.104:6001" ]
+        labels: { "chain":"<CHAIN-ID>", "share":"2" }
+      - targets: ["192.168.1.105:6001" ]
+        labels: { "chain":"<CHAIN-ID>", "share":"3" }
+
+Restart prometheus service:
+`sudo systemctl restart prometheus`  
+`sudo journalctl -u prometheus -f --no-hostname -o cat`  
+
+
+
+
