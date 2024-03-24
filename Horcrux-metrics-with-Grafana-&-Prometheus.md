@@ -33,5 +33,6 @@ http://(IP):6001/
 
 ## 6️⃣ Configure Grafana  
 
-
+We have a Grafana configuration example available. Download the json file:
+[metric_horcrux.json](https://raw.githubusercontent.com/Cumulo-pro/Horcrux-Architecture/main/grafana/metric_horcrux.json)
 
