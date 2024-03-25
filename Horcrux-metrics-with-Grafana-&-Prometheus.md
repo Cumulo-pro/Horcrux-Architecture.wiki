@@ -61,6 +61,8 @@ We choose the Dashboard name and Prometheus as the data source:
 
 Process completed, you can now customise your dashboard, [+ info](https://github.com/strangelove-ventures/horcrux/blob/main/docs/metrics.md):
 
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/17fd3e2a-01e1-4c20-afd2-d1c0fe7cbd52)
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ba6d6512-f2c1-45ab-a9e2-ac1ef417759c)
+
+
 
