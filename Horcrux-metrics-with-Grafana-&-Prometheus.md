@@ -64,5 +64,72 @@ Process completed, you can now customise your dashboard, [+ info](https://github
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/17fd3e2a-01e1-4c20-afd2-d1c0fe7cbd52)
 
 
+***
+
+## METRICS  from Cumulo horcrux Dashboard  
+
+📈**Total Times Combined Signature is Invalid**  
+`signer_error_total_invalid_signatures`  
+This metric counts the total number of times the combined signature (i.e. the result of combining all individual signatures required for an operation or transaction) is invalid. This could happen for a number of reasons, such as altered data after signing, corrupted signatures or signatures that do not match the signed data.  
+
+📈**Total Times Cosigners doesn't reach threshold**  
+`signer_error_total_insufficient_cosigners`
+This metric counts the total number of times the number of co-signatories does not reach the threshold necessary to validate an operation or transaction. In other words, this metric increases each time an action that requires the signature of multiple parties cannot be completed because there are not enough signatures from the required parties.  
+
+📈**Last block height signed ** 
+`signer_last_precommit_height`  
+Indicates the last block height for which a precommit was signed. A precommit is a signal that a validator agrees with the state of the blockchain at that specific height and is ready to move forward.  
+
+📈**Last precommit round to be signed**  
+`signer_last_precommit_round`  
+Represents the last precommit round that was signed. Rounds are iterations within the same block height to reach consensus.
+0 Indicates that the last precommit round that was signed was round 0, which may imply that consensus was reached in the first round for that specific block height.  
+
+📈**Consecutive Threshold Signature Parts Missed**  
+`signer_missed_ephemeral_shares`  
+This metric measures the number of consecutive times a node has failed to provide its part of the signature in a threshold signature scheme. In such schemes, multiple parties generate and share "parts" of a signature that, when combined, create a valid signature on a message or transaction. Losing ephemeral parts of the signature may indicate connectivity problems, node failures or synchronisation problems.
+If all values are 0 it means that, up to the time of the last measurement, these nodes have not consecutively failed to provide their parts of the signature for any transaction. This is a positive indicator of their participation and reliability in the threshold signature generation process.  
+
+📈**Seconds Since Last Local Ephemeral Share Sign (Should not increase beyond block time)**  
+`signer_seconds_since_last_local_ephemeral_share_time`  
+It measures in seconds the time elapsed since the local node generated and shared its last ephemeral signature "share". In threshold signature schemes, these ephemeral "shares" are essential to construct a valid digital signature that represents the consensus of a group. This metric is critical because a prolonged time without generating a signature share may indicate underlying problems.
+Operational Normality: Since the value is relatively low, it indicates that the node is actively participating in the signature generation process and is operating within normal parameters. This is especially relevant in systems where signatures are expected on a regular and periodic basis.
+Warning on Extended Times: The help associated with this metric mentions that the time should not increase beyond the block time. If the value is significantly high, this could indicate problems with connectivity, synchronisation or possible difficulties in joining consensus (e.g. problems joining the co-signer raft in systems using the Raft protocol for consensus management).  
+
+📈**Seconds taken to get threshold of cosigners available**  
+`signer_sign_block_threshold_lag_seconds{quantile="0.9"}`  
+This metric summarises the time, in seconds, it takes to obtain the necessary number (threshold) of co-signatories to sign a block. Summaries provide a way to analyse the distribution of values of a metric, including quantiles.
+quantile="0.9": 90% of operations are completed in 0.x seconds or less, showing that most operations are performed fairly quickly.  
+
+📈**Seconds taken to get all cosigner signatures**  
+`signer_sign_block_cosigner_lag_seconds`  
+It provides details on the time required to collect all the co-signers' signatures needed to sign a block in a digital signature system or blockchain. This type of metric is valuable for assessing the efficiency and coordination between co-signers in the consensus process. Let's look at the details of this metric:  
+It measures the time, in seconds, it takes to obtain all the co-signers' signatures for a block. Unlike the previous metric, which focused on reaching the minimum threshold needed to proceed, this metric focuses on the total time to collect all required signatures, providing a complete picture of the signing process.  
+
+📈**Time taken to get cosigner signature**  
+`signer_cosigner_sign_lag_seconds{quantile="0.9"}`  
+This Prometheus metric provides information on the time it takes to obtain signatures from cosigners in a blockchain signature process or similar system. The metric is broken down by peerid, allowing the performance of each cosigner to be analysed individually.  
+
+📈**Total Times Signer is Raft Leader**  
+`signer_total_raft_leader`  
+Counts the total number of times the signatory has been the leader in the Raft cluster. In Raft, the leader is responsible for managing consensus and coordinating updates to the shared state among all nodes in the cluster.  
+
+📈**Total Raft Leader Election Timeout**  
+`signer_total_raft_leader_election_timeout`  
+Counts the total number of times the Raft leader has failed to be elected due to lack of peers or failure to reach consensus in the expected time.
+0 This indicates that there have been no failures to elect the leader due to lack of peers, which is a sign of stability in the Raft cluster.  
+
+📈**Total Signer Raft Not Leader**
+`signer_total_raft_not_leader`  
+Shows the total number of times the signatory has not been the leader and therefore acted as a proxy sending signatures to the Raft leader.
+
+📈**TCP connection attempts to sentinel nodes**
+`signer_total_sentry_connect_tries`  
+Counts the total number of TCP connection attempts to sentinel nodes. Sentinels are nodes used to protect validators from direct attacks, acting as a proxy between the validator and the rest of the network.  
+
+📈**TCP connection attempts to sentinel nodes**  
+`signer_total_sentry_connect_tries`  
+Counts the total number of TCP connection attempts to sentinel nodes. Sentinels are nodes used to protect validators from direct attacks, acting as a proxy between the validator and the rest of the network.  
+
 
 
