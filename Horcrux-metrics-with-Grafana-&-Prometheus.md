@@ -61,7 +61,7 @@ We choose the Dashboard name and Prometheus as the data source:
 
 Process completed, you can now customise your dashboard, [+ info](https://github.com/Cumulo-pro/Horcrux-Architecture/blob/main/grafana/horcrux_%20from_Cumulo-1711394399662.json):
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/17fd3e2a-01e1-4c20-afd2-d1c0fe7cbd52)
+![grafana](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/7d12fb74-bf08-49db-9674-38305004159d)
 
 
 ***
