@@ -59,7 +59,7 @@ Dashboards > import
 We choose the Dashboard name and Prometheus as the data source:  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/f4c43991-cb89-4e4d-9a08-f9d063123c44)
 
-Process completed, you can now customise your dashboard, [+ info](https://github.com/strangelove-ventures/horcrux/blob/main/docs/metrics.md):
+Process completed, you can now customise your dashboard, [+ info](https://github.com/Cumulo-pro/Horcrux-Architecture/blob/main/grafana/horcrux_%20from_Cumulo-1711394399662.json):
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/17fd3e2a-01e1-4c20-afd2-d1c0fe7cbd52)
 
