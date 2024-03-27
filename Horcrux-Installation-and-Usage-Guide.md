@@ -109,6 +109,7 @@ Each Signer must have the **horcrux.service** installed.
 `sudo systemctl daemon-reload`  
 `sudo systemctl enable horcrux.service`  
 `sudo systemctl status horcrux.service`  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e6d0bb93-fcfc-45f6-8acf-fc2e02fcfee6)
 
 ### Config files  
 The files must be moved to their corresponding signatory nodes in the ~/.horcrux/ directory.  
