@@ -39,14 +39,14 @@ We have a Grafana configuration example available. Download the json file:
 On the Prometheus server, modify the configuration file:  
 `sudo vi /etc/prometheus/prometheus.yml`  
 
-- job_name: horcrux
-    static_configs:
-      - targets: ["192.168.1.103:6001" ]
-        labels: { "chain":"<CHAIN-ID>", "share":"1" }
-      - targets: ["192.168.1.104:6001" ]
-        labels: { "chain":"<CHAIN-ID>", "share":"2" }
-      - targets: ["192.168.1.105:6001" ]
-        labels: { "chain":"<CHAIN-ID>", "share":"3" }
+- job_name: horcrux  
+    static_configs:  
+      - targets: ["192.168.1.103:6001" ]  
+        labels: { "chain":"<CHAIN-ID>", "share":"1" }  
+      - targets: ["192.168.1.104:6001" ]  
+        labels: { "chain":"<CHAIN-ID>", "share":"2" }  
+      - targets: ["192.168.1.105:6001" ]  
+        labels: { "chain":"<CHAIN-ID>", "share":"3" }  
 
 Restart prometheus service:  
 `sudo systemctl restart prometheus`  
