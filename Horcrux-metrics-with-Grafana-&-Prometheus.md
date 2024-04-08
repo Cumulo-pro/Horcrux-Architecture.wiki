@@ -128,7 +128,7 @@ Shows the total number of times the signatory has not been the leader and theref
 Counts the total number of TCP connection attempts to sentinel nodes. Sentinels are nodes used to protect validators from direct attacks, acting as a proxy between the validator and the rest of the network.  
 Unlike the signer_sentry_connect_tries metric, which counts consecutive attempts, this metric accumulates all attempts from a given starting point, without restarting with each successful connection. A high count on this metric may indicate frequent restarts of a validator or ongoing connection problems.  
 
-📈**TCP connection attempts to sentinel nodes**  
+📈**Consecutive number of TCP connection attempts to sentinel nodes**  
 `signer_sentry_connect_tries` Counts the consecutive number of times a TCP connection has been attempted. A high count on this metric may indicate that the validator (or "signer") has been restarted several times, as each restart may result in repeated attempts to connect.  
 This metric is useful for monitoring and diagnosing connection and node stability problems within an infrastructure using TCP connections, especially in environments where connection stability is critical.  
 
