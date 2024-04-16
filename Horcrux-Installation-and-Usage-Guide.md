@@ -160,7 +160,7 @@ _}_
 `sudo journalctl -u horcrux -f`  
 
 The signer will continue to try to communicate with the sentinels until we activate the listener of the sentinel's priv_validator in the next step. 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/711fa7ef-0e4d-4b9a-8e57-07ad4fec455c)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/bbe08d62-ffa1-472a-a6d1-5014eb1fa6f7)
 
 ## 6️⃣ Configure and start Sentinel nodes 
 ✔️On each node, enable the private validator detector and verify the configuration changes with the following commands:  
