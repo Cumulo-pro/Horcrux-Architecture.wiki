@@ -38,26 +38,37 @@ cd horcruxChain
 ```
 
 ✔️Install the las release:  
-`wget https://github.com/strangelove-ventures/horcrux/releases/download/v3.2.3/horcrux_linux-amd64`  
-`mv horcrux_linux-amd64 horcrux`  
-`sudo cp horcrux /usr/bin/`  
-`sudo cp horcrux /usr/local/sbin/horcrux`  
+```bash
+wget https://github.com/strangelove-ventures/horcrux/releases/download/v3.2.3/horcrux_linux-amd64  
+mv horcrux_linux-amd64 horcrux  
+sudo cp horcrux /usr/bin/  
+sudo cp horcrux /usr/local/sbin/horcrux  
+```
 
 ✔️Fix permissions error:  
-`sudo chmod +x /usr/bin/horcrux`  
-`sudo chmod +x /usr/local/sbin/horcrux`  
+```bash
+sudo chmod +x /usr/bin/horcrux  
+sudo chmod +x /usr/local/sbin/horcrux  
+```
 
 ## 2️⃣ INITIALIZE horcrux
 
-✔️Initialise the shared configuration for the co-signers on your local machine:  
-`horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms`
+✔️Initialise the shared configuration for the co-signers on your local machine:
+  
+```bash
+horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms
+```
 
 ✔️Generate encryption keys for p2p co-signer-to-signer communications:   
-`horcrux create-ecies-shards --shards 3`  
+```bash
+horcrux create-ecies-shards --shards 3  
+```
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e69f6aed-f2df-403e-8564-7bc9c73746f8)
 
 files generated  
-`ls -R`  
+```bash
+ls -R  
+```
 &nbsp;&nbsp;_./cosigner_1:_  
   &nbsp;&nbsp;&nbsp;&nbsp; _ecies_keys.json_  
 &nbsp;&nbsp;_./cosigner_2:_  
@@ -69,11 +80,14 @@ files generated
 Copy the **priv_validator_key.json** file from the validator node into your horcruxChain working directory. 
  
 ❗️CAUTION: this is a delicate operation and must be done safely.
-
-`horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3 `  
+```bash
+horcrux create-ed25519-shards --chain-id <chain-id> --key-file ./priv_validator_key.json --threshold 2 --shards 3   
+```
 
 files generated  
-`ls –R`  
+```bash
+ls –R  
+```  
 &nbsp;&nbsp;_./cosigner_1:_  
 &nbsp;&nbsp;&nbsp;&nbsp;_<CHAIN_ID>_shard.json  ecies_keys.json_  
 &nbsp;&nbsp;_./cosigner_2:_  
@@ -92,25 +106,29 @@ Each Signer must have the **horcrux.service** installed.
 ### SystemD
 
 ✔️Create the horcrux.service:
-`sudo tee /etc/systemd/system/horcrux.service > /dev/null << EOF`  
-`[Unit]`  
-`Description=MPC Signer node`  
-`After=network-online.target`  
-`[Service]`  
-`User=$USER`  
-`WorkingDirectory=/home/$USER`  
-`ExecStart=$(which horcrux) start`  
-`Restart=on-failure`  
-`RestartSec=3`  
-`LimitNOFILE=4096`  
-`[Install]`  
-`WantedBy=multi-user.target`  
-`EOF`  
+```bash
+sudo tee /etc/systemd/system/horcrux.service > /dev/null << EOF  
+[Unit]  
+Description=MPC Signer node  
+After=network-online.target  
+[Service]  
+User=$USER  
+WorkingDirectory=/home/$USER  
+ExecStart=$(which horcrux) start  
+Restart=on-failure  
+RestartSec=3  
+LimitNOFILE=4096  
+[Install]  
+WantedBy=multi-user.target  
+EOF  
+``` 
 
 ✔️activate the service:   
-`sudo systemctl daemon-reload`  
-`sudo systemctl enable horcrux.service`  
-`sudo systemctl status horcrux.service`  
+```bash
+sudo systemctl daemon-reload  
+sudo systemctl enable horcrux.service  
+sudo systemctl status horcrux.service  
+``` 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/e6d0bb93-fcfc-45f6-8acf-fc2e02fcfee6)
 
 ### Config files  
@@ -127,7 +145,6 @@ Each of the signatory nodes will have to have the following configuration files:
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/d4453092-cdcd-4e21-a7b3-c6f626eacadd)
 
-
 ## 4️⃣  Share the state of consensus among the signatories
 
 You need to share the content of the $NODE_HOME/data/priv_validator_state.json file.
@@ -136,8 +153,10 @@ This file represents the last time your validator key was used to sign by consen
 ✔️ Stop the validator node and ❗️ONLY after it stops open the priv_validator_state.json file and check the "height" number.
 
 At the validator node:  
-`sudo systemctl stop <noded>`  
-`cat .<NODE_HOME>/data/priv_validator_state.json `  
+```bash
+sudo systemctl stop <noded>  
+cat .<NODE_HOME>/data/priv_validator_state.json 
+```
 
 Example:  
 _{_  
@@ -158,8 +177,10 @@ _}_
 
 ## 5️⃣ Start the co-signatory group.
 ✔️Once you have all the co-signatory nodes fully configured, it is time to start them. Start them all at approximately the same time:  
-`sudo systemctl start horcrux `  
-`sudo journalctl -u horcrux -f`  
+```bash
+sudo systemctl start horcrux   
+sudo journalctl -u horcrux -f  
+```
 
 The signer will continue to try to communicate with the sentinels until we activate the listener of the sentinel's priv_validator in the next step. 
 
@@ -167,18 +188,23 @@ The signer will continue to try to communicate with the sentinels until we activ
 
 ## 6️⃣ Configure and start Sentinel nodes 
 ✔️On each node, enable the private validator detector and verify the configuration changes with the following commands:  
-
-`sed -i 's#priv_validator_laddr = ""#priv_validator_laddr = "tcp://0.0.0.0:1234"#g' .<NODE_HOME>/config/config.toml`  
-`cat .<NODE_HOME>/config/config.toml | grep priv_validator_laddr`  
+```bash
+sed -i 's#priv_validator_laddr = ""#priv_validator_laddr = "tcp://0.0.0.0:1234"#g' .<NODE_HOME>/config/config.toml  
+cat .<NODE_HOME>/config/config.toml | grep priv_validator_laddr  
+```
 _priv_validator_laddr = "tcp://0.0.0.0:1234"_  
 
 ❗️ FOR ALL RUNNING NODES IN THE CLUSTER, MAKE SURE YOU ARE USING priv_validator_laddr = "0.0.0.0.0:1234" AND REMOVE THE ORIGINAL priv_validator_key.json FROM ALL NODES. 
 
 ✔️start Sentinel nodes 
-`sudo systemctl restart {node_service} && journalctl -u {node_service} -f`  
+```bash
+sudo systemctl restart {node_service} && journalctl -u {node_service} -f  
+```
 
 ✔️check Horcrux logs:
-`sudo journalctl -u horcrux -f`  
+```bash
+sudo journalctl -u horcrux -f
+```  
 
 If all goes well, you will see something like this:  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/1d0cca8e-7d8a-4613-b861-40e5d2010408)
