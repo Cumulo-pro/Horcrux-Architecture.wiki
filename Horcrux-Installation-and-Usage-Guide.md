@@ -120,7 +120,7 @@ RestartSec=3
 LimitNOFILE=4096  
 [Install]  
 WantedBy=multi-user.target  
-EOF  
+EOF
 ``` 
 
 ✔️activate the service:   
