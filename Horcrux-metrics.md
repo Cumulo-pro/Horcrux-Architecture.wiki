@@ -7,3 +7,25 @@ Value: nº block height
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/fc228ac9-6f2e-499d-bc1f-f6609a8cfbe2)
 
+## Last precommit round to be signed
+_signer_last_precommit_round_  
+
+Represents the last precommit round that was signed. Rounds are iterations within the same block height to reach consensus.
+0 Indicates that the last precommit round that was signed was round 0, which may imply that consensus was reached in the first round for that specific block height.
+
+Value:nº rounds conducted to reach consensus
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/645ca0f9-7986-46d3-8555-8b9f8818eada)
+
+## Consecutive Threshold Signature Parts Missed
+_signer_last_precommit_round_  
+
+Number of consecutive times a node has failed to provide its part of the signature in a threshold signature scheme. In these schemes, multiple parties generate and share "parts" of a signature that, when combined, create a valid signature on a message or transaction. The loss of ephemeral parts of the signature may indicate connectivity problems, node failures or synchronisation problems.
+Increasing metrics here indicate signing leader isn't able to get a response from the other nodes in the cluster.
+
+Value:nº consecutive times a node has failed to provide its part of the signature
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/cd1b068a-c1b3-4ae5-ad17-d1fc9809e246)
+
+
+
