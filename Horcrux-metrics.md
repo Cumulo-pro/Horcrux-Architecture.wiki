@@ -143,7 +143,7 @@ This is a counter that records the number of times registration entries are corr
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/28b1cde0-1677-4dad-8ee6-c4abcbe1372b)
 
-**Total Raft Leader Election Failures**
+**Total Raft Leader Election Failures**  
 _signer_total_raft_leader_election_timeout_  
 Total number of times the Raft leader has failed an election due to lack of available peers in the system.
 If a node attempts to become a leader but does not receive responses from enough peers within the allotted timeout, a leader election failure occurs. This type of failure can occur due to connectivity problems, loss of messages or unavailability of other nodes in the system.
