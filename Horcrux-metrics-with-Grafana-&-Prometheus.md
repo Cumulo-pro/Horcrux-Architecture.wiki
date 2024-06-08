@@ -1,31 +1,38 @@
 We can monitor the signing process of the signing nodes, for this we need to have the Prometheus server and Grafana installed in one of our servers.  
 
 ## 1️⃣ Access the signer node to be monitored  
-Modify the configuration file:    
-`sudo vi .horcrux/config.yaml`  
-
+Modify the configuration file:  
+```bash  
+sudo vi .horcrux/config.yaml  
+```
 changes the parameter for accessing the Prometheus port  
 _**debugAddr: "0.0.0.0:6001"**_
 
 ## 2️⃣ Open the Firewall port  
-`sudo ufw allow 6001`  
-
+```bash
+sudo ufw allow 6001  
+```
 ## 3️⃣ Access to the server hosting Prometheus  
 Set the scrape_interval between 1 and 3 seconds in prometheus.yml if you want to log/monitor these metrics. Note that this will take up more disk space.  
 Modify the prometheus configuration file:  
-`sudo vi /etc/prometheus/prometheus.yml`  
+```bash
+sudo vi /etc/prometheus/prometheus.yml  
+```
 _**global:**_  
   _**scrape_interval: 3s**_  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/1d1e46ae-fafc-4263-884d-002b4b7c5bc4)
 
 Restart the prometheus service:
-`sudo systemctl restart prometheus`  
-`sudo journalctl -u prometheus -f --no-hostname -o cat`  
+```bash
+sudo systemctl restart prometheus  
+sudo journalctl -u prometheus -f --no-hostname -o cat  
+```
 
 ## 4️⃣ Restart the node signer
-`sudo systemctl restart horcrux `  
-`sudo journalctl -u horcrux -f`  
-
+```bash
+sudo systemctl restart horcrux   
+sudo journalctl -u horcrux -f  
+```
 ## 5️⃣ Check the metrics directly in Prometheus of the node
 Open a browser and type the ip of your signatory node with the Prometheus port:  
 http://(IP):6001/  
@@ -36,9 +43,10 @@ http://(IP):6001/
 We have a Grafana configuration example available. Download the json file:
 [metric_horcrux.json](https://raw.githubusercontent.com/Cumulo-pro/Horcrux-Architecture/main/grafana/metric_horcrux.json)
 
-On the Prometheus server, modify the configuration file:  
-`sudo vi /etc/prometheus/prometheus.yml`  
-
+On the Prometheus server, modify the configuration file: 
+```bash 
+sudo vi /etc/prometheus/prometheus.yml  
+```
 - job_name: horcrux  
     static_configs:  
       - targets: ["192.168.1.103:6001" ]  
@@ -49,9 +57,10 @@ On the Prometheus server, modify the configuration file:
         labels: { "chain":"<CHAIN-ID>", "share":"3" }  
 
 Restart prometheus service:  
-`sudo systemctl restart prometheus`  
-`sudo journalctl -u prometheus -f --no-hostname -o cat`  
-
+```bash
+sudo systemctl restart prometheus  
+sudo journalctl -u prometheus -f --no-hostname -o cat  
+```
 ## 7️⃣ Import the dashboard in Grafana
 Dashboards > import  
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ce46774a-5e8c-43b4-ab1c-7c94714ba930)
