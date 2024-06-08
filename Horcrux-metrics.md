@@ -18,14 +18,14 @@ Value:nº rounds conducted to reach consensus
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/645ca0f9-7986-46d3-8555-8b9f8818eada)
 
 ## Consecutive Threshold Signature Parts Missed
-_signer_last_precommit_round_  
+_signer_missed_ephemeral_shares_  
 
 Number of consecutive times a node has failed to provide its part of the signature in a threshold signature scheme. In these schemes, multiple parties generate and share "parts" of a signature that, when combined, create a valid signature on a message or transaction. The loss of ephemeral parts of the signature may indicate connectivity problems, node failures or synchronisation problems.
 Increasing metrics here indicate signing leader isn't able to get a response from the other nodes in the cluster.
 
 Value:nº consecutive times a node has failed to provide its part of the signature
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/cd1b068a-c1b3-4ae5-ad17-d1fc9809e246)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/7fd6e11e-cbf3-4a7e-a1fc-5b891d9e3602)
 
 ## Time Last Threshold-Share Sign
 _signer_seconds_since_last_local_ephemeral_share_time_  
