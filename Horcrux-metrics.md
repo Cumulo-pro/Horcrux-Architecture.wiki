@@ -54,4 +54,4 @@ Total number of times the combined signature is invalid. Information on the tota
 
 Value: Number of times a specific error related to the invalidity of the combined signatures occurs.
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/3412c2f0-2846-49b8-8722-32cf61862929)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/b71bda62-4b5e-4f6e-9070-6b848f612c27)
