@@ -45,4 +45,13 @@ Counts the total number of times the number of co-signatories does not reach the
 
 Value: number of times of non-validated transactions
 
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a9c41166-e1b7-43c2-bbdd-829c8ed10d31)
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/dbccc089-585c-4cc2-8503-a2640121d5e1)
+
+## Error Total Invalid Signatures
+_signer_error_total_invalid_signatures_  
+
+Total number of times the combined signature is invalid. Information on the total number of times the combined signatures resulting from signature operations are invalid. In this case, the ideal value of the metric is 0, indicating that no errors have been recorded at the time of measurement.
+
+Value: Number of times a specific error related to the invalidity of the combined signatures occurs.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/3412c2f0-2846-49b8-8722-32cf61862929)
