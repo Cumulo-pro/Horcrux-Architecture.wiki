@@ -124,10 +124,24 @@ Value: seconds since the last local signature was completed
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/c709f2be-f173-4b7c-b915-20273441c27d)
 
 ## Time Since Last Local Start Sign
-_signer_seconds_since_last_local_sign_start_time_
+_signer_seconds_since_last_local_sign_start_time_  
 Measures in seconds the time elapsed since the last local signature was initiated. It is important to note that this value may increase beyond the block time, but is rarely significant. While this value can be useful for monitoring system performance and behaviour, it is rarely a critical indicator and therefore may not require immediate attention unless an unusual or abnormal pattern of behaviour is observed.  
 Value: in seconds the time elapsed since the last local signature was initiated.
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ff062b3d-68ef-4aa7-9ef4-3617dc3117e0)
+
+## Total Times Signer is Raft Leader
+_signer_total_raft_leader_  
+Total number of times the signatory has acted as a leader in the Raft consensus algorithm.
+Monitoring this metric can provide information on the stability and health of the consensus process in the blockchain system, as well as on the performance and participation of the node as a leader in the Raft algorithm.  
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/94e6a53d-bb61-4fb7-84d8-a60d116ba291)
+
+## Raft Apply
+_horcrux_raft_apply_  
+This is a counter that records the number of times registration entries are correctly applied in the Horcrux system using the Raft consensus algorithm.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/28b1cde0-1677-4dad-8ee6-c4abcbe1372b)
+
 
 
