@@ -4,30 +4,35 @@ This section explains the modification of the structure of a signers and sentine
 Change from a 2 sentrys & 1 signers model -> a new 3 sentrys & 3 signers model.  
 
 ### 1️⃣ Create a working directory for the new structure on your local machine  
-
-`mkdir horcrux_model2`  
-`cd horcrux_model2`  
+```bash
+mkdir horcrux_model2  
+cd horcrux_model2  
+```
 
 ### 2️⃣ Initialise the shared configuration for cosigners in your new working directory using the --home flag:  
 
 Create the new _**config.yaml**_ configuration file and save it in the temporary working folder:  
-
-`horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms --home /home/<user>/horcrux_model2`  
+```bash
+horcrux config init --node "tcp://192.168.1.100:1234" --node "tcp://192.168.1.101:1234" --node "tcp://192.168.1.102:1234" --cosigner "tcp://192.168.1.103:2222" --cosigner "tcp://192.168.1.104:2222" --cosigner "tcp://192.168.1.105:2222" --threshold 2 --grpc-timeout 1000ms --raft-timeout 1000ms --home /home/<user>/horcrux_model2  
+```
 
 ### 3️⃣ Re-initialise the shared configuration for co-signatories in your new working directory:
-
-`horcrux create-ecies-shards --shards 3 --home /home/<user>/horcrux_model2`  
+```bash
+horcrux create-ecies-shards --shards 3 --home /home/<user>/horcrux_model2  
+```
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/f3e2ea20-c0c8-4d81-9dce-1997069e3472)
 
 ### 4️⃣ Re-generate the encryption keys for p2p co-signer-to-signer communications in your new working directory:
-
-`horcrux create-ed25519-shards --chain-id <chain> --key-file ./priv_validator_key.json --threshold 2 --shards 3 --home /home/<user>/horcrux_model2`  
-![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/c81f82d6-b358-4497-8f3e-7ecbd1b02a38)
+```bash
+horcrux create-ed25519-shards --chain-id <chain> --key-file ./priv_validator_key.json --threshold 2 --shards 3 --home /home/<user>/horcrux_model2`  
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/c81f82d6-b358-4497-8f3e-7ecbd1b02a38)  
+```
 
 ### 5️⃣ Prepare the new configuration folder for the signatories that will be replaced when migrating the architecture:
-
-`mkdir .horcrux2`  
-`mkdir ~/.horcrux2/state`  
+```bash
+mkdir .horcrux2  
+mkdir ~/.horcrux2/state  
+```
 
 Copy the configuration files to the .horcrux2 folder.
 
@@ -48,9 +53,10 @@ You need to share the content of the $NODE_HOME/data/priv_validator_state.json f
 ✔️ Stop the validator node and ❗️ONLY after it stops open the priv_validator_state.json file and check the "height" number.
 
 At the validator node:  
-`sudo systemctl stop <noded>`  
-`cat .<NODE_HOME>/data/priv_validator_state.json `  
-
+```bash
+sudo systemctl stop <noded>  
+cat .<NODE_HOME>/data/priv_validator_state.json    
+```
 Example:  
 _{_  
   &nbsp;&nbsp; _"height": "**361402**",_  
@@ -69,10 +75,10 @@ _}_
 }  
 
 ### 8️⃣ Once these steps have been taken, we proceed to replace the folder of all the signing nodes:
-
-`sudo mv .horcrux .horcrux_bak`  
-`sudo mv .horcrux2 .horcrux`  
-
+```bash
+sudo mv .horcrux .horcrux_bak  
+sudo mv .horcrux2 .horcrux  
+```
 Repeat steps 5 and 6 of the [Installation-and-Usage-Guide](https://github.com/Cumulo-pro/Horcrux-Architecture/wiki/Horcrux-Installation-and-Usage-Guide).
 
 If all went ok, the system should now be running on the new architecture.
