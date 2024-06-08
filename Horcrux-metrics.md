@@ -74,3 +74,14 @@ Total count of times parts of the ephemeral signature have been lost in a thresh
 Value: count of times parts of the ephemeral signature have been lost
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/59e05bc4-0904-4101-9d22-e27c498c9543)
+
+## Time taken to get all cosigner signatures
+_signer_sign_block_cosigner_lag_seconds_  
+
+Time taken to obtain all the co-signatories' signatures required for a block. This metric focuses on the total time to collect all required signatures, providing a complete picture of the signing process.
+The lower these values, the faster the availability threshold is reached.
+This metric is only available in the Leader and will report 'NaN' in the trackers.  
+Value: seconds, which it takes to obtain the signatures of all co-signatories of a block.  
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/9bff4023-859c-4962-a011-35a57afb7350)
+
