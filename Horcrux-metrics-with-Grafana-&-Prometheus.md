@@ -1,5 +1,8 @@
 We can monitor the signing process of the signing nodes, for this we need to have the Prometheus server and Grafana installed in one of our servers.  
 
+## ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/6eb36129-87f1-49e3-95f9-272484c15d72)
+
+
 ## 1️⃣ Access the signer node to be monitored  
 Modify the configuration file:  
 ```bash  
