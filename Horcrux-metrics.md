@@ -55,3 +55,22 @@ Total number of times the combined signature is invalid. Information on the tota
 Value: Number of times a specific error related to the invalidity of the combined signatures occurs.
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/b71bda62-4b5e-4f6e-9070-6b848f612c27)
+
+## Total Nonces Requested When Cache is Drained
+_signer_total_drained_nonce_cache_  
+
+Total count of times nonces (one-time numbers) have been requested when the node's nonces cache is exhausted.
+When a node's nonces cache is exhausted, it may indicate a high volume of transactions or activity on the node, leading to frequent requests for nonces.
+
+Value: Total count of times nonces have been requested 
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/dd62080d-ee16-4cad-98b5-b003500d4d1a)
+
+## Total Parts of Ephemeral Signatures Lost
+_signer_total_missed_ephemeral_shares_
+
+Total count of times parts of the ephemeral signature have been lost in a threshold signature scheme. Loss of ephemeral parts of the signature may indicate connectivity problems, node failures or synchronisation problems in the blockchain system.
+
+Value: count of times parts of the ephemeral signature have been lost
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/59e05bc4-0904-4101-9d22-e27c498c9543)
