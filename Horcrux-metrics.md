@@ -143,5 +143,20 @@ This is a counter that records the number of times registration entries are corr
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/28b1cde0-1677-4dad-8ee6-c4abcbe1372b)
 
+**Total Raft Leader Election Failures**
+_signer_total_raft_leader_election_timeout_  
+Total number of times the Raft leader has failed an election due to lack of available peers in the system.
+If a node attempts to become a leader but does not receive responses from enough peers within the allotted timeout, a leader election failure occurs. This type of failure can occur due to connectivity problems, loss of messages or unavailability of other nodes in the system.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/3db43cff-f52c-4a99-a182-2de2f4b42453)
+
+## Consecutive Sentry Connect Retries
+_signer_sentry_connect_tries_  
+Watch 'signer_sentry_connect_tries' for any increase which indicates retry attempts to reach your sentry.
+If 'signer_total_sentry_connect_tries' is significant, it can indicate network or server issues.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/736cda60-7ec8-48f0-89f8-1f62a38c6341)
+
+
 
 
