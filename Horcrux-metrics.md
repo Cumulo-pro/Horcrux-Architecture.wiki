@@ -38,3 +38,11 @@ Value: Time in seconds since the last time an ephemeral action was signed.
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/65423252-b6b1-42e2-8fa8-0b4290e59ea1)
 
+## Error Total Insufficient Cosigners
+_signer_error_total_insufficient_cosigners_  
+
+Counts the total number of times the number of co-signatories does not reach the threshold necessary to validate an operation or transaction. In other words, this metric increases each time an action that requires the signature of multiple parties cannot be completed because there are not enough signatures from the required parties.
+
+Value: number of times of non-validated transactions
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a9c41166-e1b7-43c2-bbdd-829c8ed10d31)
