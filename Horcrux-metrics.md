@@ -165,7 +165,7 @@ This metric is useful for monitoring and diagnosing connection and node stabilit
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/3fb73d63-bd5e-4ce6-bd89-3f1fab2cf624)
 
 ## Total number of TCP connection attempts to sentinel nodes
-_signer_total_sentry_connect_tries _  
+_signer_total_sentry_connect_tries_  
 Counts the total number of TCP connection attempts to sentinel nodes. Sentinels are nodes used to protect validators from direct attacks, acting as a proxy between the validator and the rest of the network.
 Unlike the signer_sentry_connect_tries metric, which counts consecutive attempts, this metric accumulates all attempts from a given starting point, without restarting with each successful connection. A high count on this metric may indicate frequent restarts of a validator or ongoing connection problems.
 
