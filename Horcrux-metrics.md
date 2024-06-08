@@ -101,4 +101,33 @@ Value: time taken to sign a cosigner in seconds
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/d5dc2961-376c-4ea1-a908-259d1b44f18a)
 
+## Time Since Last Precommit
+_signer_seconds_since_last_precommit_  
+Useful for Signature Co-Signer Node, Single Signature
+It measures in seconds the time elapsed since the last precommit. It is useful especially for nodes acting as Co-Signers or in single signer systems.  
+Value: seconds elapsed since the last precommit.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a0eb1232-03fc-4941-a2f3-70f8d899201e)
+
+## Time Since Last Prevote
+_signer_seconds_since_last_prevote_  
+Measures in seconds the time elapsed since the last prevote. It is useful especially for nodes acting as Co-Signers or in systems with a single signer, it can be useful to understand the activity and behaviour of the node in the pre-signing voting process.  
+Value: seconds since the last pre-vote was held
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/cffa7548-f3b6-429e-9b21-78f4a6e77bbd)
+
+## Time Since Last Local Finish Sign
+_signer_seconds_since_last_local_sign_finish_time_  
+Measures in seconds the time elapsed since the last local signature was completed. This value must remain below 2 times the block time.
+Value: seconds since the last local signature was completed
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/c709f2be-f173-4b7c-b915-20273441c27d)
+
+## Time Since Last Local Start Sign
+_signer_seconds_since_last_local_sign_start_time_
+Measures in seconds the time elapsed since the last local signature was initiated. It is important to note that this value may increase beyond the block time, but is rarely significant. While this value can be useful for monitoring system performance and behaviour, it is rarely a critical indicator and therefore may not require immediate attention unless an unusual or abnormal pattern of behaviour is observed.  
+Value: in seconds the time elapsed since the last local signature was initiated.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/ff062b3d-68ef-4aa7-9ef4-3617dc3117e0)
+
 
