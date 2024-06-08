@@ -101,6 +101,13 @@ Value: time taken to sign a cosigner in seconds
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/d5dc2961-376c-4ea1-a908-259d1b44f18a)
 
+## Total Times Signatory is NOT a Raft Leader
+_signer_total_raft_not_leader_  
+Total number of times the signatory has not acted as a leader in the Raft consensus algorithm and has delegated the signing process to the Raft leader.
+This metric provides information on the signatory's participation in the signing process when it is not the Raft leader. A significant count of this metric may indicate that the signatory is not frequently chosen as the Raft leader or that there is a high level of delegation of signing to the Raft leader in the system.
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/293fa18d-3e26-4490-b2bd-b56c60bf735c)
+
 ## Time Since Last Precommit
 _signer_seconds_since_last_precommit_  
 Useful for Signature Co-Signer Node, Single Signature
