@@ -27,5 +27,14 @@ Value:nº consecutive times a node has failed to provide its part of the signatu
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/cd1b068a-c1b3-4ae5-ad17-d1fc9809e246)
 
+## Time Last Threshold-Share Sign
+_signer_seconds_since_last_local_ephemeral_share_time_  
 
+Measures the number of seconds elapsed since the last time an ephemeral share was signed locally.
+This metric is critical because a prolonged time without generating a shared signature may indicate underlying problems.  If the value is significantly high, it could indicate problems with connectivity, synchronisation or possible difficulties in joining the consensus.  
+It should not exceed the blocking time of the chain.
+
+Value: Time in seconds since the last time an ephemeral action was signed. 
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/65423252-b6b1-42e2-8fa8-0b4290e59ea1)
 
