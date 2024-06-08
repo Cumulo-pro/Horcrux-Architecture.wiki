@@ -85,3 +85,20 @@ Value: seconds, which it takes to obtain the signatures of all co-signatories of
 
 ![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/9bff4023-859c-4962-a011-35a57afb7350)
 
+## Time Threshold of cosigners available
+_signer_sign_block_threshold_lag_seconds_  
+
+This metric summarises the time, in seconds, it takes to obtain the necessary number (threshold) of co-signatories to sign a block. 90% of transactions should be completed in 0.x seconds or less.
+It is crucial that the cluster reaches the availability threshold in a short time to ensure efficient and secure operation of the blockchain system.  
+Value: time needed, in seconds, to acquire the required number of cosignatories
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/a02dd9d4-bad6-4f11-ae7e-bcd10da3760a)
+
+## Time cosigner signature
+_signer_cosigner_sign_lag_seconds_  
+Time taken to sign a cosigner, sorted by peerid and quantiles.  High numbers may indicate a high latency link or a saturated resource. This metric is only available on the leader and will report 'NaN' on the followers.  
+Value: time taken to sign a cosigner in seconds
+
+![image](https://github.com/Cumulo-pro/Horcrux-Architecture/assets/2853158/d5dc2961-376c-4ea1-a908-259d1b44f18a)
+
+
