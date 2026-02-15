@@ -34,10 +34,14 @@ Re‑sharding validator key - Rotating validator key
 
 # Critical Directory Structure
 
-\~/.horcrux/ ├── config.yaml ├── ecies_keys/ ├── shards/ ├── state/ │
-├── `<chain>`{=html}\_priv_validator_state.json │ └──
-`<chain>`{=html}\_share_sign_state.json └── raft/ (DO NOT COPY -- MUST
-BE REGENERATED)
+~/.horcrux/
+├── config.yaml
+├── ecies_keys/                       (must match shardID)
+├── shards/                           (must match shardID + chain_id)
+├── state/
+│   ├── <chain>_priv_validator_state.json
+│   └── <chain>_share_sign_state.json
+└── raft/                             (MUST NOT be copied; MUST be rebuilt)
 
 ------------------------------------------------------------------------
 
